@@ -243,17 +243,19 @@ const start = () => {
     const cp = new Shape().box(-5, 0, -1, 10, 16, 1, 0xffffff, [0, 0, 64, 32]).mesh(new T.MeshBasicMaterial({ map: texture(c), ...both, color: 0xffffff })); back.add(cp); cp.material.color.setScalar(.95);
     const hat = G(p.head, 0, -4, 0), hs = new Shape(); hat.scale.setScalar(1.1); HATS[p.hat](hs); const hm = hs.mesh(flat); hm.position.y = 4; hat.add(hm);
     p.w = 0; p.aim = 0; p.hit = 0; p.roll = 0; p.x = OFF_X[k]; p.z = OFF_Z[k]; p.air = 0;
-    const l = document.createElement('script'); l.src = 'rides/' + p.ride.toLowerCase().replace(' ', '-') + '.js';
-    l.onload = () => { const r = p.r = self.RIDES[p.ride]; p.rideAt.add(unpack(r.body)); p.wheels = r.wheels.map(w => { const m = unpack(w.m); m.position.set(w.x, w.y, 0); p.rideAt.add(m); return [m, w.r]; }); }; document.head.append(l);
+    const l = document.createElement('script'); l.src = 'rides/' + p.ride.toLowerCase().replace(' ', '-') + '.js?v=136';
+    l.onload = () => { const r = p.r = self.RIDES[p.ride]; p.rideAt.add(unpack(r.body), line(r.ink)); p.wheels = r.wheels.map(w => { const m = unpack(w.m); m.add(line(w.ink)); m.position.set(w.x, w.y, 0); p.rideAt.add(m); return [m, w.r]; }); }; document.head.append(l);
   });
+  // The dark line around a ride: a larger skin of which only the far side shows.
+  const inkSide = new T.MeshBasicMaterial({ vertexColors: true, side: T.FrontSide }); function line(d) { const m = unpack(d); m.material = inkSide; return m; }
   // Names above heads, with the skull that Overlord players get.
   const HELMET = HELM, tags = () => PEOPLE.forEach(p => {
-    const c = document.createElement('canvas'), g = c.getContext('2d'), F = '600 44px "Pixelify Sans",sans-serif'; g.font = F; const w = Math.ceil(g.measureText(p.name).width) + 74; c.width = w; c.height = 60;
+    const c = document.createElement('canvas'), g = c.getContext('2d'), F = '700 40px Figtree,sans-serif'; g.font = F; const w = Math.ceil(g.measureText(p.name).width) + 74; c.width = w; c.height = 60;
     g.fillStyle = 'rgba(8,4,4,.5)'; g.fillRect(0, 0, w, 60); g.font = F; g.fillStyle = p.name == 'Gr3nDy' ? '#ffb3a6' : '#fff6e6'; g.textBaseline = 'middle'; g.fillText(p.name, 62, 31);
     HELMET.forEach((r, y) => [...r].forEach((k, x) => { const f = { h: '#f04a3c', a: '#f1eadc', k: '#0c0a0a', r: '#ff2a17' }[k]; if (f) { g.fillStyle = f; g.fillRect(9 + x * 5, 8 + y * 5, 5, 5); } }));
     const t = new T.CanvasTexture(c); t.minFilter = T.LinearFilter; t.generateMipmaps = false; const q = new T.Sprite(new T.SpriteMaterial({ map: t, transparent: true, depthWrite: false, fog: false })); q.scale.set(w / 60 * .22, .22, 1); world.add(q); p.tag = q;
   });
-  document.fonts.load('600 44px "Pixelify Sans"').then(tags, tags);
+  document.fonts.load('700 40px Figtree').then(tags, tags);
 
   // ---- arrows, dust and sparks
   const arrowGeo = new Shape().box(-.4, -.4, -8, .8, .8, 14, 0x9a7446).box(-.7, -.7, 6, 1.4, 1.4, 2, 0xcfd6da).box(-.15, -1.4, -9, .3, 2.8, 3, 0xf1eadc).box(-1.4, -.15, -9, 2.8, .3, 3, 0xf1eadc).mesh(flat).geometry;
