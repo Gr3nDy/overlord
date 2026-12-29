@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overlord</title>
+<meta name="description" content="A utility mod for PGM servers and Overcast Community. 27 mods, one key, Forge 1.8.9, client side only.">
+<link rel="icon" type="image/png" href="icon.png"><link rel="canonical" href="https://gr3ndy.github.io/overlord/"><meta name="theme-color" content="#a3120c">
+<meta property="og:type" content="website"><meta property="og:title" content="Overlord"><meta property="og:description" content="A utility mod for PGM servers and Overcast Community. 27 mods, one key, Forge 1.8.9, client side only."><meta property="og:url" content="https://gr3ndy.github.io/overlord/">
+<meta property="og:image" content="https://gr3ndy.github.io/overlord/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800;900&family=Pixelify+Sans:wght@500;600;700&display=swap">
+<style>
+:root{--red:#a3120c;--deep:#7a0d08;--hot:#f4604f;--bone:#f1eadc;--ink:#100c0c;--card:#1e1817;--soft:#cdc4b6;--u:clamp(9px,1.3vw,20px);--pix:"Pixelify Sans",Figtree,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--ink);color:var(--bone);font:500 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3,.home,footer strong{font-variant-ligatures:none!important}
+h1,h2{font-family:var(--pix);font-weight:700;line-height:.98;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,72px)}h3{font:700 clamp(26px,2.4vw,34px)/1.1 var(--pix)}h4{font-size:19px;font-weight:800;line-height:1.3}
+a{color:inherit}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:6px}
+kbd{font:800 14px/1 Figtree,sans-serif;display:inline-block;min-width:28px;padding:7px 8px;text-align:center;border-radius:6px;background:var(--bone);color:var(--ink);box-shadow:0 3px 0 #b3a894;vertical-align:2px}
+.wrap{width:min(1240px,100% - max(40px,8vw));margin-inline:auto}
+nav{position:fixed;z-index:9;inset:0 0 auto;display:flex;align-items:center;gap:4px;height:64px;padding-inline:max(20px,4vw);transition:background .3s}
+nav.solid{background:var(--ink)}
+nav a{text-decoration:none;font-weight:700;padding:10px 14px;border-radius:8px;white-space:nowrap}nav a:hover{background:#0007}
+nav .home{display:flex;align-items:center;gap:10px;margin-right:auto;padding-left:0;font:700 25px/1 var(--pix)}nav .home:hover{background:none}
+nav svg{width:36px;height:34px;--horn:#ff6a55;overflow:visible}
+
+/* ---- the run */
+#film{position:relative;height:1040svh}
+#view{position:sticky;top:0;height:100svh;overflow:clip;background:linear-gradient(#1a0a0a,#5a160f 60%,#2a0a08)}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+#view::before,#view::after{content:"";position:absolute;z-index:2;inset:0 0 auto;height:calc(64px + 1svh);background:var(--ink);transform:translateY(calc((var(--bars,0) - 1)*100%))}
+#view::after{inset:auto 0 0;height:7svh;transform:translateY(calc((1 - var(--bars,0))*100%))}
+.act{position:absolute;z-index:3;inset:64px 0 7svh;display:flex;align-items:center;padding-inline:max(20px,6vw);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .28s,visibility 0s .28s}
+.act.on{opacity:1;visibility:visible;transition:opacity .4s}
+.act::before{content:"";position:absolute;inset:-64px auto -7svh 0;width:min(64vw,980px);background:linear-gradient(90deg,#0d0606e6,#0d0606a8 45%,#0d060600)}
+.act.r{justify-content:flex-end}.act.r::before{inset:-64px 0 -7svh auto;transform:scaleX(-1)}
+.say{position:relative;width:min(520px,42vw);transform:translateY(calc(var(--d,0)*-90px))}
+.act.on .say{pointer-events:auto}
+.say>*{transition:transform .55s cubic-bezier(.2,.8,.2,1);transform:translateY(38px)}.act.past .say>*{transform:translateY(-30px)}
+.act.on .say>*{transform:none}.act.on .say>:nth-child(2){transition-delay:.06s}.act.on .say>:nth-child(3){transition-delay:.12s}
+.say p{font-size:clamp(17px,1.35vw,20px);margin-top:16px;max-width:31em}
+h1{font-size:clamp(68px,10vw,164px);letter-spacing:-.01em}
+.go{display:inline-flex;min-height:54px;align-items:center;margin-top:26px;padding:0 26px;border-radius:8px;background:var(--bone);color:var(--ink);font-weight:800;text-decoration:none;box-shadow:0 5px 0 #b3a894}
+.go:hover{background:#fff}.go:active{translate:0 4px;box-shadow:0 1px 0 #b3a894}
+.act.c{align-items:flex-start;justify-content:center;text-align:center;padding-top:4svh}.act.c::before{inset:-64px 0 auto;width:auto;height:70svh;background:linear-gradient(#0d0606d9,#0d060600)}.act.c .say{width:min(860px,90vw)}.act.c p{margin-inline:auto}
+.hud{margin-top:22px;width:fit-content;max-width:100%;padding:14px 18px;border-radius:10px;background:#120d0dd9;font-weight:600;font-size:17px}
+.hud b{font-weight:800}.hud dl{display:grid;grid-template-columns:auto auto;gap:4px 44px;margin:0}.hud dt{color:var(--soft)}.hud dd{margin:0;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.radio{width:310px;padding-inline:8px}.radio div{display:flex;justify-content:space-between;padding:0 10px 8px;font-weight:800}.radio div span{color:var(--hot)}.radio li{display:flex;gap:14px;padding:5px 10px;border-radius:6px}.radio li::before{content:counter(list-item);color:var(--hot);font-weight:800}
+.radio ol{counter-reset:list-item}.radio li{counter-increment:list-item}.radio .now{background:var(--red)}.radio .now::before{color:inherit}
+.feed{display:grid;gap:6px;padding:0;background:none}.feed li{display:flex;align-items:center;gap:9px;width:fit-content;padding:7px 12px;border-radius:7px;background:#120d0dd9;font-weight:700}.feed .me{outline:2px solid var(--hot)}
+.feed canvas{width:24px;height:24px;image-rendering:pixelated;border-radius:3px}.feed svg{width:20px;height:20px}
+.pic{padding:0;overflow:hidden;width:min(460px,100%)}.pic img{display:block;width:100%}
+.height{width:320px}.bar{display:flex;gap:4px;margin-top:10px}.bar i{flex:1;height:16px;border-radius:3px;background:#3b3130}.bar i.f{background:var(--red)}
+
+/* ---- below the run: sections end in blocks */
+section{position:relative}
+.field{padding-block:clamp(90px,11vw,160px) clamp(100px,12vw,180px);background:var(--f);margin-top:calc(var(--u)*-3);clip-path:polygon(0 100%,0% calc(var(--u)*3),2.5% calc(var(--u)*3),2.5% calc(var(--u)*1),5% calc(var(--u)*1),5% calc(var(--u)*1),7.5% calc(var(--u)*1),7.5% calc(var(--u)*3),10% calc(var(--u)*3),10% calc(var(--u)*0),12.5% calc(var(--u)*0),12.5% calc(var(--u)*2),15% calc(var(--u)*2),15% calc(var(--u)*1),17.5% calc(var(--u)*1),17.5% calc(var(--u)*0),20% calc(var(--u)*0),20% calc(var(--u)*1),22.5% calc(var(--u)*1),22.5% calc(var(--u)*0),25% calc(var(--u)*0),25% calc(var(--u)*1),27.5% calc(var(--u)*1),27.5% calc(var(--u)*2),30% calc(var(--u)*2),30% calc(var(--u)*1),32.5% calc(var(--u)*1),32.5% calc(var(--u)*2),35% calc(var(--u)*2),35% calc(var(--u)*3),37.5% calc(var(--u)*3),37.5% calc(var(--u)*0),40% calc(var(--u)*0),40% calc(var(--u)*3),42.5% calc(var(--u)*3),42.5% calc(var(--u)*1),45% calc(var(--u)*1),45% calc(var(--u)*0),47.5% calc(var(--u)*0),47.5% calc(var(--u)*1),50% calc(var(--u)*1),50% calc(var(--u)*2),52.5% calc(var(--u)*2),52.5% calc(var(--u)*1),55% calc(var(--u)*1),55% calc(var(--u)*1),57.5% calc(var(--u)*1),57.5% calc(var(--u)*2),60% calc(var(--u)*2),60% calc(var(--u)*1),62.5% calc(var(--u)*1),62.5% calc(var(--u)*0),65% calc(var(--u)*0),65% calc(var(--u)*1),67.5% calc(var(--u)*1),67.5% calc(var(--u)*3),70% calc(var(--u)*3),70% calc(var(--u)*3),72.5% calc(var(--u)*3),72.5% calc(var(--u)*2),75% calc(var(--u)*2),75% calc(var(--u)*1),77.5% calc(var(--u)*1),77.5% calc(var(--u)*1),80% calc(var(--u)*1),80% calc(var(--u)*0),82.5% calc(var(--u)*0),82.5% calc(var(--u)*0),85% calc(var(--u)*0),85% calc(var(--u)*1),87.5% calc(var(--u)*1),87.5% calc(var(--u)*1),90% calc(var(--u)*1),90% calc(var(--u)*1),92.5% calc(var(--u)*1),92.5% calc(var(--u)*1),95% calc(var(--u)*1),95% calc(var(--u)*1),97.5% calc(var(--u)*1),97.5% calc(var(--u)*1),100% calc(var(--u)*1),100% 100%)}
+#mods{--f:var(--ink);z-index:4}
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px 60px;align-items:end;margin-bottom:34px}.top p{font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.chips button{min-height:44px;padding:0 16px;border-radius:8px;background:var(--card);font-weight:700}.chips button:hover{background:#372c2a}.chips [aria-pressed=true]{background:var(--bone);color:var(--ink)}
+.cat{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,10fr);gap:20px 40px;padding-block:38px;border-top:1px solid #3a2f2d}.cat h3{color:var(--hot)}
+.cat ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:30px 44px}
+.cat h4{display:flex;align-items:center;gap:10px;min-height:30px}.cat p{color:var(--soft);margin-top:4px}
+.cat li h4::before{content:"";width:12px;height:12px;border-radius:2px;background:#4a3d3a;flex:none}.cat li.y h4::before{background:var(--hot)}
+[hidden]{display:none!important}
+#shown{--f:var(--red);z-index:5;clip-path:polygon(0 100%,0% calc(var(--u)*2),2.941% calc(var(--u)*2),2.941% calc(var(--u)*3),5.882% calc(var(--u)*3),5.882% calc(var(--u)*2),8.824% calc(var(--u)*2),8.824% calc(var(--u)*2),11.76% calc(var(--u)*2),11.76% calc(var(--u)*3),14.71% calc(var(--u)*3),14.71% calc(var(--u)*3),17.65% calc(var(--u)*3),17.65% calc(var(--u)*1),20.59% calc(var(--u)*1),20.59% calc(var(--u)*1),23.53% calc(var(--u)*1),23.53% calc(var(--u)*3),26.47% calc(var(--u)*3),26.47% calc(var(--u)*2),29.41% calc(var(--u)*2),29.41% calc(var(--u)*3),32.35% calc(var(--u)*3),32.35% calc(var(--u)*1),35.29% calc(var(--u)*1),35.29% calc(var(--u)*0),38.24% calc(var(--u)*0),38.24% calc(var(--u)*2),41.18% calc(var(--u)*2),41.18% calc(var(--u)*1),44.12% calc(var(--u)*1),44.12% calc(var(--u)*1),47.06% calc(var(--u)*1),47.06% calc(var(--u)*0),50% calc(var(--u)*0),50% calc(var(--u)*3),52.94% calc(var(--u)*3),52.94% calc(var(--u)*0),55.88% calc(var(--u)*0),55.88% calc(var(--u)*3),58.82% calc(var(--u)*3),58.82% calc(var(--u)*2),61.76% calc(var(--u)*2),61.76% calc(var(--u)*2),64.71% calc(var(--u)*2),64.71% calc(var(--u)*3),67.65% calc(var(--u)*3),67.65% calc(var(--u)*1),70.59% calc(var(--u)*1),70.59% calc(var(--u)*3),73.53% calc(var(--u)*3),73.53% calc(var(--u)*0),76.47% calc(var(--u)*0),76.47% calc(var(--u)*3),79.41% calc(var(--u)*3),79.41% calc(var(--u)*0),82.35% calc(var(--u)*0),82.35% calc(var(--u)*0),85.29% calc(var(--u)*0),85.29% calc(var(--u)*0),88.24% calc(var(--u)*0),88.24% calc(var(--u)*1),91.18% calc(var(--u)*1),91.18% calc(var(--u)*1),94.12% calc(var(--u)*1),94.12% calc(var(--u)*3),97.06% calc(var(--u)*3),97.06% calc(var(--u)*0),100% calc(var(--u)*0),100% 100%)}
+.headline{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin-bottom:28px}
+.arrows{display:flex;gap:8px}.arrows button{width:52px;height:52px;border-radius:8px;background:var(--ink);font-size:24px;font-weight:800;line-height:1}.arrows button:hover{background:var(--deep)}
+#shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:max(20px,4vw,(100vw - 1240px)/2);scroll-padding-inline:max(20px,4vw,(100vw - 1240px)/2)}#shots::-webkit-scrollbar{display:none}
+#shots li{flex:none;width:min(860px,84vw);scroll-snap-align:start;background:var(--ink);border-radius:12px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+#shots figure{margin:0;display:grid;place-items:center;height:clamp(230px,44vw,490px);padding:clamp(14px,2.4vw,30px);background:var(--deep)}#shots img{max-width:100%;height:100%;object-fit:contain;border-radius:8px;display:block;min-height:0}
+#shots div{padding:22px clamp(18px,2.6vw,32px) 28px}#shots p{margin-top:7px;color:var(--soft);max-width:56ch}#shots h3{display:flex;gap:12px;align-items:center;justify-content:space-between}
+#yours{--f:var(--ink);z-index:6;clip-path:polygon(0 100%,0% calc(var(--u)*1),2.174% calc(var(--u)*1),2.174% calc(var(--u)*0),4.348% calc(var(--u)*0),4.348% calc(var(--u)*0),6.522% calc(var(--u)*0),6.522% calc(var(--u)*3),8.696% calc(var(--u)*3),8.696% calc(var(--u)*1),10.87% calc(var(--u)*1),10.87% calc(var(--u)*2),13.04% calc(var(--u)*2),13.04% calc(var(--u)*2),15.22% calc(var(--u)*2),15.22% calc(var(--u)*3),17.39% calc(var(--u)*3),17.39% calc(var(--u)*1),19.57% calc(var(--u)*1),19.57% calc(var(--u)*1),21.74% calc(var(--u)*1),21.74% calc(var(--u)*1),23.91% calc(var(--u)*1),23.91% calc(var(--u)*1),26.09% calc(var(--u)*1),26.09% calc(var(--u)*2),28.26% calc(var(--u)*2),28.26% calc(var(--u)*0),30.43% calc(var(--u)*0),30.43% calc(var(--u)*1),32.61% calc(var(--u)*1),32.61% calc(var(--u)*3),34.78% calc(var(--u)*3),34.78% calc(var(--u)*2),36.96% calc(var(--u)*2),36.96% calc(var(--u)*0),39.13% calc(var(--u)*0),39.13% calc(var(--u)*0),41.3% calc(var(--u)*0),41.3% calc(var(--u)*0),43.48% calc(var(--u)*0),43.48% calc(var(--u)*2),45.65% calc(var(--u)*2),45.65% calc(var(--u)*2),47.83% calc(var(--u)*2),47.83% calc(var(--u)*0),50% calc(var(--u)*0),50% calc(var(--u)*3),52.17% calc(var(--u)*3),52.17% calc(var(--u)*2),54.35% calc(var(--u)*2),54.35% calc(var(--u)*1),56.52% calc(var(--u)*1),56.52% calc(var(--u)*0),58.7% calc(var(--u)*0),58.7% calc(var(--u)*1),60.87% calc(var(--u)*1),60.87% calc(var(--u)*0),63.04% calc(var(--u)*0),63.04% calc(var(--u)*3),65.22% calc(var(--u)*3),65.22% calc(var(--u)*1),67.39% calc(var(--u)*1),67.39% calc(var(--u)*1),69.57% calc(var(--u)*1),69.57% calc(var(--u)*3),71.74% calc(var(--u)*3),71.74% calc(var(--u)*1),73.91% calc(var(--u)*1),73.91% calc(var(--u)*1),76.09% calc(var(--u)*1),76.09% calc(var(--u)*3),78.26% calc(var(--u)*3),78.26% calc(var(--u)*1),80.43% calc(var(--u)*1),80.43% calc(var(--u)*3),82.61% calc(var(--u)*3),82.61% calc(var(--u)*1),84.78% calc(var(--u)*1),84.78% calc(var(--u)*1),86.96% calc(var(--u)*1),86.96% calc(var(--u)*3),89.13% calc(var(--u)*3),89.13% calc(var(--u)*0),91.3% calc(var(--u)*0),91.3% calc(var(--u)*2),93.48% calc(var(--u)*2),93.48% calc(var(--u)*1),95.65% calc(var(--u)*1),95.65% calc(var(--u)*2),97.83% calc(var(--u)*2),97.83% calc(var(--u)*3),100% calc(var(--u)*3),100% 100%)}
+.yours{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 72px;margin-top:44px}.yours p{color:var(--soft);margin-top:8px;max-width:52ch}
+#install{--f:var(--bone);color:var(--ink);z-index:7;padding-bottom:clamp(70px,8vw,120px)}#install kbd{background:var(--ink);color:var(--bone);box-shadow:0 3px 0 #0005}
+#install ol{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 48px;counter-reset:n}#install li{counter-increment:n}#install li::before{content:counter(n);font:700 76px/.9 var(--pix);color:var(--red);display:block;margin-bottom:12px}
+#install strong{display:block;font-size:21px;font-weight:800;line-height:1.3;margin-bottom:4px}
+footer{position:relative;z-index:8;background:var(--red);padding-block:34px}footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;align-items:center;justify-content:space-between;font-size:15px}footer strong{font:700 28px/1 var(--pix)}footer span{max-width:74ch}
+@media(max-width:900px){
+ nav a:not(.home){display:none}nav a.k{display:block}
+ .top,.cat,.yours,#install ol{grid-template-columns:minmax(0,1fr)}.cat{gap:22px}
+}
+@media(max-aspect-ratio:4/5){
+ .act,.act.r{align-items:flex-end;justify-content:flex-start;padding-bottom:3svh}.act::before,.act.r::before{inset:auto 0 -7svh;width:auto;height:78svh;transform:none;background:linear-gradient(0deg,#0d0606f2,#0d0606c4 50%,#0d060600)}
+ .act.c{align-items:flex-start;padding-bottom:0}.act.c::before{inset:-64px 0 auto;background:linear-gradient(#0d0606e6,#0d060600)}
+ .say{width:min(560px,100%)}.say p{margin-top:10px}.hud{margin-top:14px;padding:10px 14px;font-size:15px}.hud dl{gap:1px 40px}.pic{padding:0;width:min(330px,86%)}.radio{padding-inline:4px;width:280px}.radio li{padding:3px 10px}.radio li:nth-child(n+6){display:none}.go{margin-top:18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <radialGradient id="g"><stop offset="0" stop-color="#ff2a17"/><stop offset=".35" stop-color="#ff2a17" stop-opacity=".55"/><stop offset="1" stop-color="#ff2a17" stop-opacity="0"/></radialGradient>
+    <g id="skull"><path style="fill:var(--horn,#100e0e)" d="M15 30C3 28-2 14 3 0 7 11 13 16 25 15ZM49 30C61 28 66 14 61 0 57 11 51 16 39 15Z"/><path fill="#f1eadc" d="M32 9C19 9 11 18 11 30 11 37 14 41 19 44V54L23.5 59H40.5L45 54V44C50 41 53 37 53 30 53 18 45 9 32 9Z"/><path fill="#d5cab6" d="M32 9C45 9 53 18 53 30 53 37 50 41 45 44V54L40.5 59H36L40 53V43C46 39 48 35 48 29 48 19 42 11 32 9Z"/><path fill="#0c0a0a" d="M14.5 29 30 36 28 45.5 19.5 44ZM49.5 29 34 36 36 45.5 44.5 44ZM32 45 34.8 50H29.2ZM26.2 53H28.4V59H26.2ZM35.6 53H37.8V59H35.6Z"/><path fill="#ff2a17" d="M18.5 34 27.5 38.2 26 42.3 21 41.3ZM45.5 34 36.5 38.2 38 42.3 43 41.3Z"/></g></defs></svg>
+<nav id="nav" aria-label="Sections">
+ <a class="home" href="#film"><svg viewBox="0 0 64 59" aria-hidden="true"><use href="#skull"/></svg>Overlord</a>
+ <a href="#mods">Mods</a><a href="#shown">Pictures</a><a href="#yours">Settings</a><a class="k" href="#install">Download</a>
+</nav>
+<main>
+<section id="film">
+ <div id="view">
+  <canvas id="gl" role="img" aria-label="Gr3nDy runs over a floating map with the wool. DangerMode, feldwyn, i_top_1 and Trionaf chase, under a giant horned skull."></canvas>
+  <div class="act on"><div class="say"><h1>Overlord</h1><p>Gr3nDy has the wool. Four players want it back. Scroll to see what the mod does for a match on PGM and Overcast Community.</p><a class="go" href="#install">Download</a></div></div>
+  <div class="act r"><div class="say"><h2>Know the map first</h2><p>Press <kbd>M</kbd> and turn the whole map around before you spawn. The minimap keeps the way and the objectives on screen after that. Other players are never on it.</p><div class="hud pic"><img src="shots/map.webp" alt="Map preview of Race for Victory with its four wools"></div></div></div>
+  <div class="act"><div class="say"><h2>Call it in, keep running</h2><p>Press <kbd>Z</kbd> and a number. The radio sends the right call for the gamemode before anyone catches up.</p><div class="hud radio"><div>Radio<span>CTW</span></div><ol><li class="now">I have wool, cover me</li><li>Going for wool</li><li>Go place it</li><li>Stop their runner</li><li>They are in our base</li><li>Bridge with me</li><li>Need blocks</li><li>Stay on defense</li></ol></div></div></div>
+  <div class="act r"><div class="say"><h2>Every arrow is counted</h2><p>feldwyn's bow accuracy, live. Match stats also keep kills, streak and damage, and you pick which of them to show.</p><div class="hud"><dl><dt>Bow accuracy</dt><dd id="acc">43%</dd><dt>Arrows hit</dt><dd id="shots0">9 / 21</dd><dt>Kills</dt><dd>7</dd><dt>Deaths</dt><dd>3</dd><dt>Streak</dt><dd>4</dd></dl></div></div></div>
+  <div class="act"><div class="say"><h2>Bridge without guessing</h2><p>See how many blocks you still carry. The Height Overlay colors the ones near the build limit, so the last one always lands.</p><div class="hud height"><dl><dt>Blocks</dt><dd id="left">64</dd><dt>Build limit</dt><dd>3 left</dd></dl><div class="bar" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div></div></div></div>
+  <div class="act r"><div class="say"><h2>Or take a skateboard</h2><p>Hold <kbd>N</kbd> for six rides: skateboard, scooter, delivery scooter, hoverboard, bicycle and shopping cart. They are for show, and everyone else with Overlord sees you on yours.</p></div></div>
+  <div class="act"><div class="say"><h2>One hit and you are off</h2><p>Take damage, swing or place a block, and the ride is gone that instant. The kill feed tells everyone how it ended.</p><ul class="hud feed"><li><canvas data-head="Gr3nDy" width="8" height="8" aria-hidden="true"></canvas>Gr3nDy<svg viewBox="0 0 16 16" aria-label="with a sword"><path fill="#cfd8de" d="M13 1h2v2L7 11 5 9z"/><path fill="#8a6238" d="M4 8l4 4-1 1-1.5-1.5L3 14l-1-1 2.500-2.500L3 9z"/></svg><canvas data-head="Trionaf" width="8" height="8" aria-hidden="true"></canvas>Trionaf</li><li class="me"><canvas data-head="DangerMode" width="8" height="8" aria-hidden="true"></canvas>DangerMode<svg viewBox="0 0 16 16" aria-label="with a sword"><path fill="#cfd8de" d="M13 1h2v2L7 11 5 9z"/><path fill="#8a6238" d="M4 8l4 4-1 1-1.5-1.5L3 14l-1-1 2.500-2.500L3 9z"/></svg><canvas data-head="Gr3nDy" width="8" height="8" aria-hidden="true"></canvas>Gr3nDy</li></ul></div></div>
+  <div class="act c"><div class="say"><h2>Your turn to run</h2><p>One key opens everything in Overlord. It is a Forge 1.8.9 mod, client side only.</p><a class="go" href="#install">Download</a></div></div>
+ </div>
+</section>
+<section id="mods" class="field">
+ <div class="wrap"><div class="top"><h2>27 mods in one menu</h2><p>Press <kbd>O</kbd> to open it. The 13 with a red block run from the start, the others wait until you want them.</p></div>
+ <div class="chips" id="chips" role="group" aria-label="Show"><button aria-pressed="true">All</button><button aria-pressed="false">On from the start</button><button aria-pressed="false">Match</button><button aria-pressed="false">Player</button><button aria-pressed="false">Chat</button><button aria-pressed="false">Commands</button></div>
+<div class="cat" data-c="Match"><h3>Match</h3><ul><li class=y><h4>Match bar</h4><p>Time, map, gamemode and team sizes at the top. It gets out of the way of the tab list.</p></li><li class=y><h4>Kill feed</h4><p>Who got whom and with what. Hover for the full line, click to copy it, scroll back for older ones.</p></li><li class=y><h4>Next map</h4><p>Vote with pictures of the maps, on more than one if you like, or use a super vote.</p></li><li class=y><h4>Map preview<kbd>M</kbd></h4><p>The whole map in 3D, before you spawn. Turn it, find the wools, or browse the others by gamemode and team size.</p></li><li class=y><h4>Match summary<kbd>J</kbd></h4><p>A match page when it ends, with every player. Works when you only watched, too.</p></li><li class=y><h4>Minimap</h4><p>The ground around you and the objectives. It never shows other players.</p></li><li class=y><h4>Touchdown football</h4><p>A real football that spins and floats until someone takes it, with a trail behind the carrier.</p></li><li><h4>Objectives</h4><p>Wools, flags, cores and monuments in place of the vanilla scoreboard.</p></li><li><h4>Objective alerts</h4><p>A banner when a wool is taken, a flag is stolen or a core leaks.</p></li><li><h4>Height Overlay</h4><p>Colors the blocks near the build limit and counts how many you have left.</p></li></ul></div>
+<div class="cat" data-c="Player"><h3>Player</h3><ul><li class=y><h4>Match stats</h4><p>Kills, deaths, streak, damage and live bow accuracy. Show only the ones you want.</p></li><li class=y><h4>Player stats<kbd>P</kbd></h4><p>Look up anyone on Overcast: stats, trophies, badges, friends, old names, and their skin in 3D.</p></li><li><h4>Armor</h4><p>What is left of each piece, in points or percent.</p></li><li><h4>Potion effects</h4><p>Names and time left. They blink before they run out.</p></li><li><h4>Blocks and arrows</h4><p>How many you still carry, beside your hotbar.</p></li><li><h4>Toggle sprint and sneak<kbd>I</kbd></h4><p>Tap once and keep going.</p></li><li><h4>Keystrokes</h4><p>Keys, clicks per second, and how your mouse moves.</p></li><li><h4>FPS and ping</h4><p>Both in one small line.</p></li><li><h4>Position</h4><p>Where you are and which way you look.</p></li></ul></div>
+<div class="cat" data-c="Chat"><h3>Chat</h3><ul><li class=y><h4>Chat keybinds<kbd>Y</kbd></h4><p>One key opens team chat. Private chat can have its own.</p></li><li class=y><h4>Chat tabs</h4><p>All, team, match and private, with a count of what you missed. Private never slips into public.</p></li><li class=y><h4>Radio<kbd>Z</kbd></h4><p>Eight quick calls that change with the gamemode, and a cooldown so nobody spams.</p></li><li><h4>Name mentions</h4><p>Lights up the line and plays a sound when someone says your name.</p></li><li><h4>Auto GG</h4><p>Says gg once a match, and only if you really played it.</p></li><li><h4>Quiet chat</h4><p>Hides join lines and tips, and stacks repeated messages.</p></li><li><h4>Translation</h4><p>Read chat in your language, write in theirs, and see the translation before you send it.</p></li></ul></div>
+<div class="cat" data-c="Commands"><h3>Commands</h3><ul><li class=y><h4>Quick menu<kbd>G</kbd></h4><p>Join, observe, classes, stats, map, last match and the Locker Room on one dial.</p></li></ul></div>
+</div>
+</section>
+<section id="shown" class="field">
+ <div class="wrap"><div class="headline"><h2>Straight from the game</h2><div class="arrows"><button id="prev" aria-label="Previous picture">←</button><button id="next" aria-label="Next picture">→</button></div></div></div>
+ <ul id="shots" tabindex="0" aria-label="Pictures from the game"></ul>
+</section>
+<section id="yours" class="field">
+ <div class="wrap"><h2>Set it up your way</h2><div class="yours">
+  <div><h3>HUD editor</h3><p>Drag any HUD, resize it, snap it to the others, or close it with the x. Each one has its own background opacity and text stroke.</p></div>
+  <div><h3>Profiles</h3><p>Keep one setup for CTW and another for TDM, and switch in the menu. A right click puts any setting back.</p></div>
+  <div><h3>Keys stay out of the way</h3><p>Minecraft's Controls only show one key. All the others are set inside Overlord, and each can be None.</p></div>
+  <div><h3>Locker Room</h3><p>Capes, hats and rides. Players with Overlord get a skull before their name and see what the others wear.</p></div>
+ </div></div>
+</section>
+<section id="install" class="field">
+ <div class="wrap"><h2>Get Overlord</h2>
+  <ol><li><strong>Get Forge for Minecraft 1.8.9</strong>Lunar Client's Forge 1.8.9 works too.</li><li><strong>Put the Overlord jar in your mods folder</strong>If an older Overlord jar is there, take it out first.</li><li><strong>Join a match and press <kbd>O</kbd></strong>That opens the HUD editor, with all mods one click away. The key is in Minecraft's Controls if you want another.</li></ol></div>
+</section>
+</main>
+<footer><div class="wrap"><strong>Overlord</strong><span>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. The match and its numbers on this page are made up.</span></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const SHOTS=[
+ ['menu.webp','All mods in one menu','O','Three profiles to start with, five accents, and every mod a click away.'],
+ ['vote.webp','Vote for the next map','','Right click the vote book. See each map, pick more than one, or use a super vote.'],
+ ['dial.webp','Quick menu','G','Join, observe, classes, stats, your last match and the Locker Room, one flick away.'],
+ ['radio.webp','Radio','Z','Three calls, then a short cooldown. Every preset can be rewritten.'],
+ ['map.webp','Map preview','M','Search all maps by gamemode, team size and height limit.'],
+ ['talk.webp','Translation','','Read chat in your language and answer in theirs. You see the translation before you send it.']];
+$('shots').innerHTML=SHOTS.map(([f,t,k,p])=>`<li><figure><img src="shots/${f}" alt="${t} in the game" loading="lazy"></figure><div><h3>${t}${k?`<kbd>${k}</kbd>`:''}</h3><p>${p}</p></div></li>`).join('');
+const go=d=>{const l=$('shots');l.scrollBy({left:d*(l.firstChild.offsetWidth+18),behavior:'smooth'})};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('shots').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(d)}};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=b.textContent;for(const c of $('chips').children)c.setAttribute('aria-pressed',c==b);
+ for(const c of document.querySelectorAll('.cat')){let n=0;for(const l of c.querySelectorAll('li')){l.hidden=!(w=='All'||w==c.dataset.c||w=='On from the start'&&l.className=='y');n+=!l.hidden}c.hidden=!n}};
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="film.js"></script>
+</body>
+</html>
